@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mods DayZ — Loja</title>
+  <meta name="description" content="Loja de mods para DayZ — exemplo gratuito hospedável no GitHub Pages" />
+
+  <!--
+    INSTRUÇÕES RÁPIDAS:
+    - Substitua imagens (src) por suas imagens / thumbs.
+    - Substitua data-pix e data-drive pelo PIX e link do arquivo no Google Drive / Mega / MediaFire.
+    - Se quiser formulário funcional sem backend, use Formspree: https://formspree.io/
+    - Arquivo pronto para publicar no GitHub Pages (push no branch 'gh-pages' ou usar /docs).
+  -->
+
+  <style>
+    :root{
+      --bg:#0f1115; --card:#14161b; --muted:#9aa0a6; --accent:#1db954; --glass: rgba(255,255,255,0.03);
+      --maxw:1100px; --gap:18px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#0b0c0e 0%, #0f1114 100%); color:#e6eef3; -webkit-font-smoothing:antialiased;
+      display:flex; align-items:center; justify-content:center; padding:32px;
+    }
+    .wrap{width:100%; max-width:var(--maxw)}
+
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:56px; height:56px; border-radius:10px; background:linear-gradient(135deg,#182022,#101316); display:grid;place-items:center; font-weight:700}
+    h1{margin:0; font-size:20px}
+    p.lead{margin:0; color:var(--muted); font-size:13px}
+
+    .grid{display:grid; grid-template-columns:1fr 320px; gap:var(--gap)}
+
+    /* produtos */
+    .products{background:linear-gradient(180deg,var(--card), rgba(20,22,27,0.6)); padding:18px; border-radius:12px; box-shadow:0 6px 24px rgba(2,6,8,0.6)}
+    .filters{display:flex; gap:10px; align-items:center; margin-bottom:12px}
+    .search{flex:1}
+    .search input{width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); background:var(--glass); color:inherit}
+
+    .list{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); display:flex; gap:12px}
+    .thumb{width:92px; height:72px; border-radius:8px; background:#0b0d0f; flex-shrink:0; display:block; object-fit:cover}
+    .meta{flex:1; display:flex; flex-direction:column}
+    .meta h3{margin:0; font-size:15px}
+    .meta p{margin:6px 0 0 0; font-size:13px; color:var(--muted)}
+    .price-row{margin-top:auto; display:flex; justify-content:space-between; align-items:center}
+    .price{font-weight:700}
+    .btn{padding:8px 10px; border-radius:8px; border:0; cursor:pointer; background:var(--accent); color:#061012; font-weight:600}
+
+    /* sidebar */
+    aside{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px}
+    .about h4{margin:0 0 6px 0}
+    .contact{margin-top:12px}
+    .contact a{display:block; text-decoration:none; color:var(--muted); font-size:14px}
+
+    footer{margin-top:14px; color:var(--muted); font-size:13px}
+
+    /* modal */
+    .modal-back{position:fixed; inset:0; display:none; place-items:center; background:rgba(2,6,8,0.6); z-index:60}
+    .modal{width:100%; max-width:520px; background:linear-gradient(180deg,#0e1113,#0b0c0f); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+    .modal h3{margin:0 0 8px 0}
+    .modal .row{display:flex; gap:10px; margin-top:10px}
+    .code{background:#0b0c0e; padding:10px; border-radius:8px; border:1px dashed rgba(255,255,255,0.03); font-family:monospace}
+    .small{font-size:13px; color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;}
+      aside{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">RD</div>
+        <div>
+          <h1>RD Mods — DayZ</h1>
+          <p class="lead">Loja de mods (exemplo gratuito). Substitua conteúdos pelo seus arquivos.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#mods" style="color:var(--muted); text-decoration:none; font-weight:600">Mods</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="products">
+        <div class="filters">
+          <div class="search"><input id="q" placeholder="Buscar mod..." oninput="renderList()"></div>
+        </div>
+
+        <div id="list" class="list"></div>
+
+        <footer id="count" style="margin-top:14px;color:var(--muted)"></footer>
+      </section>
+
+      <aside>
+        <div class="about">
+          <h4>Sobre</h4>
+          <p class="small">Mods para servidores DayZ. Pagamento via PIX ou contato direto. Arquivos são enviados após confirmação do pagamento.</p>
+        </div>
+
+        <div class="contact">
+          <h4 style="margin-top:12px">Contato</h4>
+          <a href="https://discord.gg/yourdiscord" target="_blank">Discord — seuDiscord#0000</a>
+          <a href="mailto:seu@email.com">seu@email.com</a>
+          <p class="small" style="margin-top:10px">Substitua os contatos pelos seus.</p>
+        </div>
+
+        <div style="margin-top:12px">
+          <strong>Fluxo sugerido</strong>
+          <p class="small">Cliente paga via PIX → envia o comprovante no Discord/email → envia-se link protegido (Drive/Mega) ao cliente.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal de compra / detalhes -->
+  <div id="modalBack" class="modal-back" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+      <button style="float:right;border:0;background:transparent;color:var(--muted);cursor:pointer" onclick="closeModal()">Fechar</button>
+      <h3 id="modalTitle">Título</h3>
+      <p id="modalDesc" class="small">Descrição</p>
+
+      <div style="margin-top:12px">
+        <div class="small">Preço</div>
+        <div id="modalPrice" style="font-weight:800;margin-top:6px"></div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div style="flex:1">
+          <div class="small">PIX (copiar)</div>
+          <div id="modalPix" class="code">00000000-00</div>
+        </div>
+        <div style="width:130px;display:flex;flex-direction:column;gap:8px">
+          <button class="btn" id="copyBtn" onclick="copyPix()">Copiar PIX</button>
+          <button class="btn" style="background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.04)" id="confirmBtn" onclick="confirmPayment()">Já paguei</button>
+        </div>
+      </div>
+
+      <div id="dlRow" style="margin-top:12px;display:none">
+        <div class="small">Link de download (após confirmação)</div>
+        <a id="dlLink" class="code" href="#" target="_blank">—</a>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">Dica: proteja os arquivos no Drive e gere link apenas para quem pagou. Troque aqui os valores/links no HTML.</div>
+    </div>
+  </div>
+
+  <script>
+    // Lista de mods (substitua os dados pelos seus)
+    const mods = [
+      {
+        id: 'mod-rk-01',
+        name: 'RM Config Builder',
+        desc: 'Gerador de construções especificadas + reload em runtime (rm reload). Compatível com profiles de servidor.',
+        price: 'R$ 30,00',
+        thumb: 'https://via.placeholder.com/300x200.png?text=RM+Config',
+        pix: '000.000.000-00',
+        drive: 'https://drive.google.com/your-file-link'
+      },
+      {
+        id: 'mod-rk-02',
+        name: 'Structure Pack v2',
+        desc: 'Pacote de estruturas personalizadas com LOD simplificado e otimizações.',
+        price: 'R$ 20,00',
+        thumb: 'https://via.placeholder.com/300x200.png?text=Structure+Pack',
+        pix: '000.000.000-00',
+        drive: 'https://drive.google.com/your-file-link'
+      },
+      {
+        id: 'mod-rk-03',
+        name: 'Objects & Props Kit',
+        desc: 'Coleção de props reutilizáveis para construção rápida no Object Builder.',
+        price: 'R$ 15,00',
+        thumb: 'https://via.placeholder.com/300x200.png?text=Props+Kit',
+        pix: '000.000.000-00',
+        drive: 'https://drive.google.com/your-file-link'
+      }
+    ];
+
+    const listEl = document.getElementById('list');
+    const q = document.getElementById('q');
+
+    function renderList(){
+      const term = (q.value || '').toLowerCase();
+      const filtered = mods.filter(m=> (m.name + ' ' + m.desc).toLowerCase().includes(term));
+      listEl.innerHTML = '';
+      filtered.forEach(m=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img class="thumb" src="${m.thumb}" alt="${m.name}">
+          <div class="meta">
+            <h3>${m.name}</h3>
+            <p>${m.desc}</p>
+            <div class="price-row">
+              <div class="price">${m.price}</div>
+              <div><button class="btn" onclick="openModal('${m.id}')">Comprar</button></div>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+      document.getElementById('count').textContent = filtered.length + ' mod(s) disponível(is)';
+    }
+
+    // Modal logic
+    let current = null;
+    function openModal(id){
+      const m = mods.find(x=>x.id===id);
+      if(!m) return;
+      current = m;
+      document.getElementById('modalTitle').textContent = m.name;
+      document.getElementById('modalDesc').textContent = m.desc;
+      document.getElementById('modalPrice').textContent = m.price;
+      document.getElementById('modalPix').textContent = m.pix;
+      document.getElementById('modalBack').style.display = 'grid';
+      document.getElementById('dlRow').style.display = 'none';
+      document.getElementById('dlLink').href = m.drive || '#';
+    }
+    function closeModal(e){
+      if(e && e.target !== e.currentTarget) return; // click inside modal ignored
+      document.getElementById('modalBack').style.display = 'none';
+      current = null;
+    }
+
+    function copyPix(){
+      if(!current) return;
+      navigator.clipboard?.writeText(current.pix).then(()=>{
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copiado';
+        setTimeout(()=> btn.textContent = 'Copiar PIX',900);
+      }).catch(()=>{
+        alert('Copie manualmente: ' + current.pix);
+      })
+    }
+
+    function confirmPayment(){
+      if(!current) return;
+      // Fluxo manual: após conferir, liberar link
+      // Aqui apenas mostramos o link. Integre com Discord / webhook para automação.
+      document.getElementById('dlRow').style.display = 'block';
+      document.getElementById('dlLink').textContent = 'Download — ' + current.name;
+      document.getElementById('dlLink').href = current.drive;
+    }
+
+    // inicializa
+    renderList();
+  </script>
+</body>
+</html>
